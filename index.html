@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strategic Pivot — M365 Custom Dev Team</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0e0c;
+    --paper: #f5f2eb;
+    --accent: #c8460a;
+    --muted: #7a7268;
+    --rule: #d6d0c4;
+    --highlight: #fff8e7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  .masthead {
+    border-bottom: 3px solid var(--ink);
+    padding: 2rem 4rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .masthead-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .masthead-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  .hero {
+    padding: 4rem 4rem 3rem;
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+  }
+
+  .hero-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-context {
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-left: 2px solid var(--accent);
+    padding-left: 1.25rem;
+    font-style: italic;
+  }
+
+  .hero-context strong {
+    display: block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-style: normal;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+
+  .premise {
+    padding: 2.5rem 4rem;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .premise-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.5;
+  }
+
+  .premise-text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+
+  .premise-text strong {
+    color: #f0b97a;
+    font-weight: 500;
+  }
+
+  .content {
+    padding: 0 4rem;
+  }
+
+  .section-rule {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 2.5rem 0 1.5rem;
+  }
+
+  .section-rule-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .section-rule-line {
+    flex: 1;
+    height: 1px;
+    background: var(--rule);
+  }
+
+  .recommendation {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 0 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--rule);
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .recommendation:nth-child(1) { animation-delay: 0.05s; }
+  .recommendation:nth-child(2) { animation-delay: 0.1s; }
+  .recommendation:nth-child(3) { animation-delay: 0.15s; }
+  .recommendation:nth-child(4) { animation-delay: 0.2s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .rec-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--rule);
+    padding-top: 0.2rem;
+  }
+
+  .rec-priority {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    margin-bottom: 0.6rem;
+  }
+
+  .priority-primary { background: var(--accent); color: white; }
+  .priority-strong { background: var(--ink); color: var(--paper); }
+  .priority-adjacent { background: var(--rule); color: var(--muted); }
+
+  .rec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+
+  .rec-body {
+    font-size: 0.9rem;
+    color: #3a3530;
+    margin-bottom: 1rem;
+  }
+
+  .rec-why {
+    background: var(--highlight);
+    border-left: 3px solid var(--accent);
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .rec-why-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+
+  .rec-why p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .rec-assets {
+    margin-top: 0.8rem;
+  }
+
+  .rec-assets-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .asset-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .asset-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--rule);
+    color: var(--muted);
+    border-radius: 2px;
+  }
+
+  .warning-box {
+    margin: 2rem 0;
+    border: 2px solid var(--ink);
+    padding: 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .warning-glyph {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .warning-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .warning-text {
+    font-size: 0.85rem;
+    color: #3a3530;
+  }
+
+  .closing {
+    padding: 3rem 4rem;
+    background: var(--ink);
+    color: var(--paper);
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+  }
+
+  .closing-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .closing-body {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    line-height: 1.7;
+  }
+
+  .closing-body strong {
+    color: #f0b97a;
+    font-weight: 500;
+  }
+
+  .moat-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .moat-list li {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .moat-list li::before {
+    content: '→';
+    color: #f0b97a;
+    flex-shrink: 0;
+  }
+
+  footer {
+    padding: 1rem 4rem;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  footer span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 768px) {
+    .masthead, .hero, .premise, .content, .closing, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .hero, .premise, .closing { grid-template-columns: 1fr; gap: 2rem; }
+    .recommendation { grid-template-columns: 2.5rem 1fr; gap: 0 1rem; }
+    .rec-number { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <span class="masthead-label">Strategic Advisory — Agentic AI Era</span>
+  <span class="masthead-date">February 2026</span>
+</div>
+
+<div class="hero">
+  <h1 class="hero-headline">Where a small M365 team should <em>focus</em> when the ground shifts</h1>
+  <div class="hero-context">
+    <strong>Team Profile</strong>
+    Small team. Deep Microsoft 365 platform expertise. Proven systems of engagement built on M365, integrated to SAP and back-end LOB systems. Reusable tooling and assets. Pressure from Power Platform commoditisation.
+  </div>
+</div>
+
+<div class="premise">
+  <span class="premise-label">The Core Premise</span>
+  <p class="premise-text">
+    Your real moat is not code — it is the <strong>rare combination of M365 platform depth, SAP integration knowledge, and understanding of how enterprise processes actually flow</strong>. That combination is not being commoditised. It is becoming <strong>more valuable</strong> as AI agents need precisely this context to act reliably on enterprise data. The pivot is about repositioning that moat, not rebuilding from scratch.
+  </p>
+</div>
+
+<div class="content">
+
+  <div class="section-rule">
+    <span class="section-rule-label">Recommendations — Ranked by Strategic Fit</span>
+    <div class="section-rule-line"></div>
+  </div>
+
+  <div class="recommendation">
+    <div class="rec-number">1</div>
+    <div>
+      <span class="rec-priority priority-primary">Primary Focus</span>
+      <h2 class="rec-title">Copilot Agent Design &amp; M365 AI Extensibility</h2>
+      <p class="rec-body">
+        Microsoft's agentic stack — declarative agents, Copilot Studio agents, custom engine agents via Azure AI Foundry, and the Copilot extensibility SDK — is immature and enterprise adoption is outpacing available expertise. The work is building agents that act on real enterprise data: SharePoint, Teams, Graph, and crucially, SAP via connectors or custom APIs. This is exactly your terrain, reframed.
+      </p>
+      <div class="rec-why">
+        <div class="rec-why-label">Why this fits your team</div>
+        <p>
+          Nobody builds a good Copilot agent without understanding the M365 data model, permission boundaries, and how Graph surfaces content. Your reusable assets and platform depth give you a design-to-deployment advantage that generic AI consultancies lack entirely. The SAP integration experience is a specific differentiator — agents that can read a purchase order from SAP and draft an approval workflow in Teams are genuinely hard to build without both sides of that knowledge.
+        </p>
+      </div>
+      <div class="rec-assets">
+        <div class="rec-assets-label">Your existing assets that carry forward</div>
+        <div class="asset-tags">
+          <span class="asset-tag">Graph API patterns</span>
+          <span class="asset-tag">SPO data architecture</span>
+          <span class="asset-tag">SAP OData / RFC connectors</span>
+          <span class="asset-tag">Teams app scaffolding</span>
+          <span class="asset-tag">Auth / permissions models</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="recommendation">
+    <div class="rec-number">2</div>
+    <div>
+      <span class="rec-priority priority-primary">Primary Focus</span>
+      <h2 class="rec-title">SAP ↔ M365 Integration Specialists — Positioned for AI</h2>
+      <p class="rec-body">
+        The integration layer between SAP and Microsoft 365 has always been underserved. Most teams can do one or the other. AI makes this more urgent, not less: enterprises want Copilot to surface SAP data inside Teams and Outlook, Power Automate flows that write back to SAP triggered by natural language, and agents that can interrogate operational data without requiring users to log into SAP at all.
+      </p>
+      <div class="rec-why">
+        <div class="rec-why-label">Why this fits your team</div>
+        <p>
+          This is a direct packaging of what you already do. You are not pivoting — you are marketing an existing capability into a new frame of demand. Few three-person teams can credibly claim both SAP integration depth and M365 platform expertise. This combination should be your public identity: the team that connects Microsoft AI to enterprise systems of record. Practically no Power Platform shop can compete here; it requires real integration architecture knowledge.
+        </p>
+      </div>
+      <div class="rec-assets">
+        <div class="rec-assets-label">Your existing assets that carry forward</div>
+        <div class="asset-tags">
+          <span class="asset-tag">SAP BAPI / OData experience</span>
+          <span class="asset-tag">M365 middleware patterns</span>
+          <span class="asset-tag">Error handling / retry libraries</span>
+          <span class="asset-tag">Data mapping templates</span>
+          <span class="asset-tag">Azure API Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="recommendation">
+    <div class="rec-number">3</div>
+    <div>
+      <span class="rec-priority priority-strong">Strong Secondary</span>
+      <h2 class="rec-title">Copilot Readiness &amp; Governance Consulting</h2>
+      <p class="rec-body">
+        Before any enterprise can successfully deploy M365 Copilot, they need their SharePoint taxonomy clean, sensitivity labels applied, oversharing corrected, and Copilot connectors configured correctly. Most don't have anyone internally who understands this well enough to do it at speed. This is a paid engagement that converts into longer-term agent work.
+      </p>
+      <div class="rec-why">
+        <div class="rec-why-label">Why this fits your team</div>
+        <p>
+          You already understand the M365 information architecture at a level most teams don't. Readiness assessments are a credible entry point for organisations not yet ready to commission agent development. Done well, they create a natural pipeline into Recommendation 1. For a team of three, this is high-margin work that doesn't require building anything — it leverages judgment and platform knowledge directly.
+        </p>
+      </div>
+      <div class="rec-assets">
+        <div class="rec-assets-label">Your existing assets that carry forward</div>
+        <div class="asset-tags">
+          <span class="asset-tag">SPO governance frameworks</span>
+          <span class="asset-tag">Purview / MIP familiarity</span>
+          <span class="asset-tag">Tenant configuration experience</span>
+          <span class="asset-tag">Audit tooling</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="recommendation">
+    <div class="rec-number">4</div>
+    <div>
+      <span class="rec-priority priority-adjacent">Adjacent — Lower Priority</span>
+      <h2 class="rec-title">Repackage Internal Tools as Vertical IP</h2>
+      <p class="rec-body">
+        The reusable assets and tools you have built over time likely solve problems that repeat across clients in the same industry. There is an argument for turning the best of these into productised micro-solutions — lightweight apps or agent templates sold or licensed to M365 tenants in a specific vertical (manufacturing, logistics, professional services) where SAP is common.
+      </p>
+      <div class="rec-why">
+        <div class="rec-why-label">Why this fits your team — with caveats</div>
+        <p>
+          Productisation creates leverage for a small team — one sale, many deployments. However it requires marketing, support infrastructure, and AppSource / marketplace navigation that three developers may not want to absorb. Best pursued opportunistically rather than as a primary focus. If a pattern recurs three or more times across clients, it is worth packaging. If not, the overhead is not worth it at your scale right now.
+        </p>
+      </div>
+      <div class="rec-assets">
+        <div class="rec-assets-label">Your existing assets that carry forward</div>
+        <div class="asset-tags">
+          <span class="asset-tag">Reusable component library</span>
+          <span class="asset-tag">Integration boilerplate</span>
+          <span class="asset-tag">Domain process templates</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <div class="warning-glyph">!</div>
+    <div>
+      <div class="warning-title">What to Avoid</div>
+      <p class="warning-text">
+        Do not position as a general Power Platform shop, general AI consultancy, or chase low-code delivery work that competes on price. That race is already lost to larger practices and Microsoft's own tooling. Your differentiation is specificity — the SAP-to-M365 integration story combined with agentic AI is a narrow lane that you can own credibly. Broadening dilutes it.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="closing">
+  <div>
+    <h3 class="closing-title">The narrative to own publicly</h3>
+    <p class="closing-body">
+      <strong>"We make Microsoft Copilot work for organisations running SAP."</strong><br><br>
+      That single sentence is specific enough to be credible, scarce enough to be valuable, and large enough as a market to sustain a specialist team. Every blog post, case study, and conversation should flow from it. It positions you above Power Platform generalists and below large SIs — the exact gap where a team of three can operate profitably.
+    </p>
+  </div>
+  <div>
+    <h3 class="closing-title">Your durable moat</h3>
+    <ul class="moat-list">
+      <li>SAP data model understanding that AI tooling cannot self-acquire</li>
+      <li>M365 permission and governance depth that prevents expensive mistakes</li>
+      <li>Reusable integration assets that compress delivery time</li>
+      <li>Process knowledge of enterprise workflows that generic AI shops lack</li>
+      <li>Trust and accountability track record — critical for LOB system access</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  <span>Strategic Pivot Analysis — M365 Custom Dev Team</span>
+  <span>Confidential — For Internal Planning Use</span>
+</footer>
+
+</body>
+</html>
